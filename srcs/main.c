@@ -39,6 +39,7 @@ static void	handle_line(t_data *data, char *line)
 			if (!(data->cmd->is_heredoc
 					&& (!data->cmd->args || !data->cmd->args[0])))
 				g_exit_status = executer(data);
+			unlink_heredoc_files(data->cmd);
 			data->cmd = NULL;
 		}
 	}
